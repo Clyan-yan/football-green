@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绿茵之夜 NIGHT CUP · 3D 视角 Mini Soccer 5v5</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <h1>绿茵之夜 <span>NIGHT CUP · Mini Soccer 5v5</span></h1>
+    <div class="scoreboard" aria-label="Scoreboard">
+      <span class="team red"><i></i>RED 红队</span>
+      <strong id="score-red" class="score-num">0</strong>
+      <span class="clock-panel">
+        <span class="clock" id="clock">02:00</span>
+        <span class="minute" id="minute">01'</span>
+      </span>
+      <strong id="score-blue" class="score-num">0</strong>
+      <span class="team blue">蓝队 BLUE<i></i></span>
+      <strong id="score" class="score-combined" hidden>0 : 0</strong>
+    </div>
+  </header>
+
+  <div class="pitch-wrap">
+    <canvas id="game" width="1600" height="900" tabindex="0" aria-label="Soccer pitch"></canvas>
+    <div id="banner" class="banner hidden"><span id="banner-title">GOAL! 进球！</span><span id="banner-sub" class="banner-sub"></span></div>
+    <div id="final" class="final hidden">
+      <div class="final-card">
+        <div class="trophy">🏆</div>
+        <p class="eyebrow">NIGHT CUP · 2026 · 绿茵之夜</p>
+        <h2 id="final-title">FULL TIME 全场结束</h2>
+        <p id="final-score">0 : 0</p>
+        <p id="final-note" class="winner">红队获胜！</p>
+        <div class="ft-stats">
+          <div class="stat-item"><span class="stat-label">射门次数 Shots</span><strong id="final-shots" class="stat-val">0 - 0</strong></div>
+          <div class="stat-item"><span class="stat-label">控球率 Possession</span><strong id="final-possession" class="stat-val">50% - 50%</strong></div>
+        </div>
+        <button id="restart" type="button">↻ 再来一局 Restart</button>
+      </div>
+    </div>
+    <div id="kickoff" class="kickoff">
+      <div class="menu-card">
+        <p class="eyebrow">🌙 NIGHT CUP · 2026 · 夜间杯</p>
+        <h2 class="menu-title">绿茵之夜</h2>
+        <p class="menu-sub">NIGHT CUP · MINI SOCCER 5v5 · 原创足球小游戏</p>
+        <div class="matchup-card">
+          <div class="matchup-team red"><span class="kit-swatch red"></span><b>RED 红队</b><span>由你控制</span></div>
+          <div class="vs">VS</div>
+          <div class="matchup-team blue"><span class="kit-swatch blue"></span><b>BLUE 蓝队</b><span>电脑 AI</span></div>
+        </div>
+        <div class="menu-section">
+          <p class="menu-label">选择模式 · MODE</p>
+          <div class="mode-grid">
+            <button type="button" class="choice-btn mode-card active" data-mode="match">
+              <span class="mode-name">标准比赛</span><span class="mode-en">MATCH</span>
+              <span class="mode-desc">2 分钟 · 先到 3 球胜</span>
+            </button>
+            <button type="button" class="choice-btn mode-card" data-mode="challenge">
+              <span class="mode-name">限时挑战</span><span class="mode-en">RUSH</span>
+              <span class="mode-desc">60 秒 · 能进几个球？</span>
+            </button>
+          </div>
+        </div>
+        <div class="menu-section">
+          <p class="menu-label">选择难度 · DIFFICULTY</p>
+          <div class="choice-row">
+            <button type="button" class="choice-btn diff-btn" data-difficulty="easy">简单 Easy</button>
+            <button type="button" class="choice-btn diff-btn active" data-difficulty="normal">普通 Normal</button>
+            <button type="button" class="choice-btn diff-btn" data-difficulty="hard">困难 Hard</button>
+          </div>
+        </div>
+        <button id="start" type="button" class="start-btn">▶ 开始比赛 · KICK OFF</button>
+        <div class="menu-controls">
+          <span><b>WASD</b> 移动</span><span><b>空格</b> 射门</span><span><b>X</b> 传球</span>
+          <span><b>Shift</b> 冲刺</span><span><b>Tab / Q</b> 换人</span><span><b>鼠标</b> 瞄准射门</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="focus-hint" class="focus-hint" hidden>⌨️ 点一下球场，再用 WASD / 方向键移动 · 没键盘就用下面的按钮</div>
+
+  <section class="touchpad" aria-label="触屏操作">
+    <div class="dpad">
+      <button type="button" class="pad-btn" data-key="arrowup" tabindex="-1" aria-label="向上">▲</button>
+      <button type="button" class="pad-btn" data-key="arrowleft" tabindex="-1" aria-label="向左">◀</button>
+      <button type="button" class="pad-btn" data-key="arrowdown" tabindex="-1" aria-label="向下">▼</button>
+      <button type="button" class="pad-btn" data-key="arrowright" tabindex="-1" aria-label="向右">▶</button>
+    </div>
+    <div class="pad-actions">
+      <button type="button" class="pad-btn act shoot" data-act="shoot" tabindex="-1">射门</button>
+      <button type="button" class="pad-btn act" data-act="pass" tabindex="-1">传球</button>
+      <button type="button" class="pad-btn act" data-act="switch" tabindex="-1">换人</button>
+      <button type="button" class="pad-btn act" data-key="shift" tabindex="-1">冲刺</button>
+    </div>
+    <p class="pad-note">按住方向键移动 · 点射门 / 传球 · 没键盘也能玩</p>
+  </section>
+
+  <section class="controls">
+    <div>
+      <h2>操作 Controls</h2>
+      <ul>
+        <li><b>WASD / 方向键</b> — 移动当前控制的红队球员 Move the controlled red player（下方会显示你正在控制几号）</li>
+        <li><b>空格 Space</b> — 大力抽射 Power shoot （瞄远角）</li>
+        <li><b>X</b> — 传球 / 直塞 Pass 给最靠前的队友</li>
+        <li><b>Shift</b> — 冲刺 Sprint（耗体力，体力条见右）</li>
+        <li><b>Tab / Q</b> — 切换控制的球员 Switch player（按离球远近，Tab 下一个、Q 上一个；传球后自动跟到接球队员）</li>
+        <li><b>鼠标点击 Click</b> — 推射瞄准 Placed shot，朝点击处射门（有瞄准线）</li>
+        <li><b>P</b> — 暂停 Pause · <b>R</b> — 重新开始 Restart</li>
+        <li><b>点球场 / 空格</b> — 在开球画面点任意处或按空格也能开始；手机 / 没键盘时用球场下方的大按钮（方向 + 射门 / 传球 / 换人 / 冲刺）</li>
+      </ul>
+    </div>
+    <div class="side">
+      <button id="sound" type="button" aria-pressed="false">🔇 音效 Sound: OFF</button>
+      <button id="pause" type="button">⏸ 暂停 Pause</button>
+      <div class="stamina"><span>体力 Stamina</span><div class="stamina-bar"><i id="stamina-fill"></i></div></div>
+      <p class="hint">当前控制 Now controlling：<b id="controlled-label">5号 前锋</b></p>
+      <p class="hint">红队 RED 由你控制，蓝队 BLUE 由 AI 控制。<br>离线可玩，无需联网。Offline, no network needed.</p>
+    </div>
+  </section>
+  <footer>Original mini soccer game · 原创迷你足球游戏 · 5v5 · 3D 透视视角（2.5D 渲染） · No external assets</footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
