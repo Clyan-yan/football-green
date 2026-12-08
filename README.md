@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600)
+[![Rank](https://make.fun/badge/best-soccer-game-20261207-1600/Clyan-yan/football-green/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600)
+[![Reward](https://make.fun/badge/best-soccer-game-20261207-1600/Clyan-yan/football-green/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600)
+
 # Mini Soccer 5v5 — 绿茵之夜 / NIGHT CUP
 
 A complete, original soccer game built for the make.fun bounty
